@@ -1,0 +1,27 @@
+app = "n8n-phinx"  # Cambiá por el nombre que elijas en Fly.io
+primary_region = "scl"  # o "eze" si existe
+
+[build]
+  image = "n8nio/n8n:latest"
+
+[env]
+  N8N_PORT = "8080"
+  N8N_HOST = "0.0.0.0"
+  WEBHOOK_URL = "https://n8n-phinx.fly.dev/"
+  GENERIC_TIMEZONE = "America/Argentina/Buenos_Aires"
+
+[[services]]
+  internal_port = 8080
+  processes = ["app"]
+
+  [[services.ports]]
+    handlers = ["http"]
+    port = 80
+
+  [[services.ports]]
+    handlers = ["tls", "http"]
+    port = 443
+
+[mounts]
+  source = "n8n_data"
+  destination = "/home/node/.n8n"
