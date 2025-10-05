@@ -1,5 +1,5 @@
 app = "n8n-phinx"  # Cambiá por el nombre que elijas en Fly.io
-primary_region = "scl"  # o "eze" si existe
+primary_region = "gru"  # o "eze" si existe
 
 [build]
   image = "n8nio/n8n:latest"
